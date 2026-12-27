@@ -1,8 +1,8 @@
 {
     "project": "Flask GitHub Assignment",
     "student": "Soumya",
-    "message": "Updated from main branch",
-    "status": "pending",
-    "version": 1,
-    "task": "Main Branch Update"
+    "message": "Updated successfully from Soumya_new branch",
+    "status": "success",
+    "version": 2,
+    "task": "JSON Update from Soumya_new"
 }
