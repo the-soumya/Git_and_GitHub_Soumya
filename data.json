@@ -1,6 +1,8 @@
 {
     "project": "Flask GitHub Assignment",
     "student": "Soumya",
-    "message": "Welcome to the Flask API",
-    "status": "success"
+    "message": "Updated from main branch",
+    "status": "pending",
+    "version": 1,
+    "task": "Main Branch Update"
 }
