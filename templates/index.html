@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>My To-Do Application</title>
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='style.css') }}">
+</head>
+
+<body>
+
+    <div class="container">
+
+        <h1>My To-Do Application</h1>
+
+        <form id="todoForm">
+
+            <label>Item Name</label>
+            <input type="text"
+                   id="itemName"
+                   placeholder="Enter item name"
+                   required>
+
+            <label>Item Description</label>
+            <textarea id="itemDescription"
+                      placeholder="Enter item description"
+                      required></textarea>
+
+            <button type="submit">Add Item</button>
+
+        </form>
+
+        <p id="message"></p>
+
+        <h2>My Tasks</h2>
+
+        <div id="todoList"></div>
+
+    </div>
+
+    <script>
+
+        const form = document.getElementById("todoForm");
+
+        form.addEventListener("submit", async function(event) {
+
+            event.preventDefault();
+
+            const itemName =
+                document.getElementById("itemName").value;
+
+            const itemDescription =
+                document.getElementById("itemDescription").value;
+
+            const response = await fetch("/submittodoitem", {
+
+                method: "POST",
+
+                headers: {
+                    "Content-Type": "application/json"
+                },
+
+                body: JSON.stringify({
+                    itemName: itemName,
+                    itemDescription: itemDescription
+                })
+
+            });
+
+            const result = await response.json();
+
+            document.getElementById("message").innerText =
+                result.message;
+
+            if (response.ok) {
+                form.reset();
+                loadTodos();
+            }
+
+        });
+
+
+        async function loadTodos() {
+
+            const response = await fetch("/todos");
+            const todos = await response.json();
+
+            const todoList = document.getElementById("todoList");
+
+            todoList.innerHTML = "";
+
+            todos.forEach(todo => {
+
+                const div = document.createElement("div");
+
+                const heading = document.createElement("h3");
+                heading.textContent = todo.itemName;
+
+                const description = document.createElement("p");
+                description.textContent = todo.itemDescription;
+
+                div.appendChild(heading);
+                div.appendChild(description);
+
+                todoList.appendChild(div);
+
+            });
+
+        }
+
+        loadTodos();
+
+    </script>
+
+</body>
+</html>
