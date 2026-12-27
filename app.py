@@ -78,6 +78,17 @@ def get_todos():
 
     return jsonify(todos)
 
+@app.route("/todo")
+def todo_page():
+    return render_template("todo.html")
+
+
+@app.route("/submittodoitem", methods=["POST"])
+def submit_todo_item():
+    data = request.get_json(silent=True) or {}
+
+    item_name = request.form.get("itemName") or data.get("itemName")
+    item_description = request.form.get("itemDescription") or data.get("itemDescription")
 
 if __name__ == "__main__":
     app.run(debug=True)
